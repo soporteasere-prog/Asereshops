@@ -557,9 +557,9 @@
         "caja_de_malta_bucanero.webp"
       ],
       "descripcion": "",
-      "disponibilidad": false,
+      "disponibilidad": true,
       "created_at": null,
-      "modified_at": "2026-11-24T16:17:37.628Z"
+      "modified_at": "2026-11-30T18:44:41.945Z"
     },
     {
       "id": "mlq662le-rfllul7",
@@ -1798,9 +1798,9 @@
         "croqueta-de-bacalao-vima_1780638802660.webp"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": "2026-06-05T06:19:34.027Z",
-      "modified_at": "2026-07-24T07:59:36.060Z"
+      "modified_at": "2026-11-30T18:44:41.945Z"
     },
     {
       "id": "prod_1780640361640_rtb1nv6qh",
@@ -3858,6 +3858,23 @@
       "disponibilidad": false,
       "created_at": "2026-11-24T16:17:50.220Z",
       "modified_at": "2026-11-28T08:16:10.323Z"
+    },
+    {
+      "id": "prod_1796064274053_ipm0es6bx",
+      "nombre": "Saco Arroz Guyanés 25Kg",
+      "categoria": "pastas-y-granos",
+      "precio": 49.97,
+      "descuento": 0,
+      "mas_vendido": false,
+      "nuevo": false,
+      "oferta": false,
+      "imagenes": [
+        "saco-arroz-guyans-25kg_1796064274054.jpg"
+      ],
+      "descripcion": "",
+      "disponibilidad": true,
+      "created_at": "2026-11-30T18:44:45.111Z",
+      "modified_at": "2026-11-30T18:44:45.111Z"
     }
   ]
 }
