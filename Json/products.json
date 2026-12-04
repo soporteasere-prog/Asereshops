@@ -370,9 +370,9 @@
         "caja_de_cerveza_bucanero_24u.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": null,
-      "modified_at": "2026-09-11T04:20:02.130Z"
+      "modified_at": "2026-12-04T06:17:34.555Z"
     },
     {
       "id": "mlgzank4-492ui61",
@@ -387,9 +387,9 @@
         "cerveza_bucanero_x_und..jpg"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": null,
-      "modified_at": "2026-09-11T04:20:02.131Z"
+      "modified_at": "2026-12-04T06:17:34.555Z"
     },
     {
       "id": "mlgzank4-1mscjxf",
@@ -1169,9 +1169,9 @@
         "pomo_de_garbanzos_540g.webp"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": null,
-      "modified_at": "2026-11-08T07:01:29.564Z"
+      "modified_at": "2026-12-04T06:17:28.573Z"
     },
     {
       "id": "moi932d9-3elkd8k",
@@ -1458,9 +1458,9 @@
         "tronchos-de-pescado-en-aceite-vegetal-425g_1784312010278.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": false,
+      "disponibilidad": true,
       "created_at": "2026-06-02T07:44:58.343Z",
-      "modified_at": "2026-10-09T07:25:37.127Z"
+      "modified_at": "2026-12-04T06:17:34.555Z"
     },
     {
       "id": "prod_1780383472429_4qoktkdkt",
@@ -2435,18 +2435,18 @@
       "id": "prod_1784311855068_8snj9k830",
       "nombre": "Salsa Soja (150ml)",
       "categoria": "aderezos",
-      "precio": 2.29,
+      "precio": 1.29,
       "descuento": 0,
       "mas_vendido": false,
       "nuevo": false,
       "oferta": false,
       "imagenes": [
-        "0d7a0965-b7e6-402f-9ddc-3c302b227c45_1784311855082.jfif"
+        "salsa-soja-150ml_1796364904858.jpg"
       ],
       "descripcion": "",
       "disponibilidad": true,
       "created_at": "2026-07-17T18:36:23.990Z",
-      "modified_at": "2026-07-17T18:36:23.990Z"
+      "modified_at": "2026-12-04T06:17:32.233Z"
     },
     {
       "id": "prod_1784311899552_3jixoywti",
@@ -2461,9 +2461,9 @@
         "8b287321-5bbd-4528-b170-6fc4bdddeb5d_1784311899567.jfif"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": "2026-07-17T18:36:26.240Z",
-      "modified_at": "2026-07-17T18:36:26.240Z"
+      "modified_at": "2026-12-04T06:17:34.555Z"
     },
     {
       "id": "prod_1784312038654_0299x9yt9",
@@ -2478,9 +2478,9 @@
         "troncho-de-pescado-en-tomate-425g_1784312038660.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": false,
+      "disponibilidad": true,
       "created_at": "2026-07-17T18:36:37.834Z",
-      "modified_at": "2026-11-17T12:51:46.301Z"
+      "modified_at": "2026-12-04T06:17:34.555Z"
     },
     {
       "id": "prod_1784312079492_9a8xpa79d",
@@ -3875,6 +3875,23 @@
       "disponibilidad": true,
       "created_at": "2026-11-30T18:44:45.111Z",
       "modified_at": "2026-11-30T18:44:45.111Z"
+    },
+    {
+      "id": "prod_1796365045392_ahwbpciyn",
+      "nombre": "Café Molido Natural Vima (250g)",
+      "categoria": "café",
+      "precio": 5.97,
+      "descuento": 0,
+      "mas_vendido": false,
+      "nuevo": false,
+      "oferta": false,
+      "imagenes": [
+        "caf-molido-natural-vima-250g_1796365045400.jpg"
+      ],
+      "descripcion": "",
+      "disponibilidad": true,
+      "created_at": "2026-12-04T06:17:37.260Z",
+      "modified_at": "2026-12-04T06:17:37.260Z"
     }
   ]
 }
