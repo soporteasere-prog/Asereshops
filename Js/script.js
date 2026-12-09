@@ -1,4 +1,19 @@
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
+function readStoredCart(fallback = []) {
+  try {
+    const storedCart = localStorage.getItem("cart");
+    if (storedCart === null) return fallback;
+
+    const parsedCart = JSON.parse(storedCart);
+    if (Array.isArray(parsedCart)) return parsedCart;
+
+    console.warn("El carrito guardado tiene un formato inválido; se conservará el estado actual.");
+  } catch (error) {
+    console.warn("No se pudo leer el carrito guardado; se conservará el estado actual:", error);
+  }
+  return fallback;
+}
+
+let cart = readStoredCart();
 let products = [];
 let currentProduct = null;
 let categories = [];
@@ -14,10 +29,6 @@ const __initialLocationHash = (function () {
     return "";
   }
 })();
-
-// Caches y utilidades para optimización
-let carouselSlidesCache = null;
-let carouselIndicatorsCache = null;
 
 // Debounce helper
 function debounce(fn, wait) {
@@ -282,11 +293,6 @@ function fuzzyMatch(term, text) {
   return levenshtein(t, s) <= maxDistance;
 }
 
-// ========== VARIABLES DEL CARRUSEL ==========
-let currentSlide = 0;
-let carouselAutoplayInterval = null;
-const CAROUSEL_AUTOPLAY_DELAY = 10000; // 10 segundos
-
 // Función para ir al inicio
 function goToHome() {
   window.location.hash = "";
@@ -495,6 +501,7 @@ async function handleRouteChange() {
     }
 
     // Al volver a la raíz: ocultar detalles y el botón de volver a categorías
+    setHolidayPromotionVisible(true);
     if (backBtnWrapper) backBtnWrapper.style.display = "none";
     hideProductDetail();
     hidePackDetail();
@@ -504,7 +511,7 @@ async function handleRouteChange() {
     const categoryCardSection = document.getElementById("category-card-section");
     const categoriesCircleSection = document.querySelector(".categories-circle-section");
     const bestSellersSection = document.querySelector(".best-sellers-section");
-    const banner = document.querySelector(".carousel-container");
+    const banner = document.querySelector(".hero-category-section");
     const productsContainer = document.getElementById("products-container");
 
     // Solo mostrar packs si hay disponibles
@@ -525,6 +532,7 @@ async function handleRouteChange() {
     renderProducts();
     renderBestSellers();
     renderCategoriesCircle();
+    renderHeroCategoryPanels();
     renderCategoryCard();  // Renderizar packs en home
 
     return;
@@ -587,109 +595,258 @@ async function handleRouteChange() {
 }
 
 
-const bannerContainer = document.querySelector(".carousel-container"); // <-- Nueva referencia al carrusel
+const bannerContainer = document.querySelector(".hero-category-section");
 const bestSellersSection = document.querySelector(".best-sellers-section"); // <-- Referencia a best-sellers
 
-// ========== FUNCIONES DEL CARRUSEL ==========
+function setHolidayPromotionVisible(visible) {
+  const promotion = document.querySelector(".holiday-promo");
+  if (promotion) promotion.style.display = visible ? "block" : "none";
+}
 
-/**
- * Inicializa el carrusel de banners
- */
-function initCarousel() {
-  const prevBtn = document.getElementById("carousel-prev");
-  const nextBtn = document.getElementById("carousel-next");
-  const indicators = document.querySelectorAll(".carousel-indicator");
-  const slides = document.querySelectorAll(".carousel-slide");
+function isHomeRoute() {
+  return (
+    (!window.location.hash || window.location.hash === "#") &&
+    !window.location.pathname.startsWith("/p/")
+  );
+}
 
-  // Cachear nodos para evitar búsquedas repetidas
-  carouselSlidesCache = slides;
-  carouselIndicatorsCache = indicators;
+const HERO_CATEGORY_DEFINITIONS = [
+  {
+    id: "new",
+    title: "Novedades",
+    kicker: "Recién seleccionado",
+    icon: "fa-star",
+    description: "Lo último que se ha sumado al catálogo.",
+    filterCategory: NEW_PRODUCTS_CATEGORY,
+  },
+  {
+    id: "meat",
+    title: "Cárnicos y embutidos",
+    kicker: "Para la mesa",
+    icon: "fa-drumstick-bite",
+    description: "Cortes y productos de la categoría cárnicos.",
+    filterCategory: "cárnicos",
+  },
+  {
+    id: "drinks",
+    title: "Bebidas",
+    kicker: "Para refrescar",
+    icon: "fa-wine-glass-alt",
+    description: "Opciones para refrescar cualquier momento.",
+    filterCategory: "bebidas",
+  },
+  {
+    id: "agro",
+    title: "Agro",
+    kicker: "Frutas y vegetales",
+    icon: "fa-leaf",
+    description: "Productos de la categoría agro.",
+    filterCategory: "agro",
+  },
+  {
+    id: "dairy",
+    title: "Lácteos",
+    kicker: "Para la cocina",
+    icon: "fa-cheese",
+    description: "Básicos para la cocina y el desayuno.",
+    filterCategory: "lacteos",
+  },
+];
 
-  // Event listeners para los botones
-  if (prevBtn) prevBtn.addEventListener("click", () => changeSlide(-1));
-  if (nextBtn) nextBtn.addEventListener("click", () => changeSlide(1));
+function getHeroCategoryProducts(definition) {
+  const availableProducts = products.filter(
+    (product) => productIsAvailable(product) && product.imagenes?.[0]
+  );
+  let matches = availableProducts;
 
-  // Event listeners para los indicadores
-  indicators.forEach((indicator, index) => {
-    indicator.addEventListener("click", () => goToSlide(index));
+  if (definition.id === "new") {
+    matches = availableProducts
+      .filter((product) => productHasNewBadge(product))
+      .sort((a, b) => {
+        const aDate = a.created_at ? Date.parse(a.created_at) : 0;
+        const bDate = b.created_at ? Date.parse(b.created_at) : 0;
+        return (
+          (Number.isFinite(bDate) ? bDate : 0) -
+          (Number.isFinite(aDate) ? aDate : 0)
+        );
+      });
+  } else {
+    matches = availableProducts.filter((product) =>
+      (product._normalizedCategoria || "").includes(
+        normalizeString(definition.filterCategory).toLowerCase()
+      )
+    );
+  }
+
+  return matches.slice(0, 4);
+}
+
+function renderHeroCategoryPanels() {
+  const track = document.getElementById("hero-category-track");
+  if (!track) return;
+
+  track.replaceChildren();
+
+  HERO_CATEGORY_DEFINITIONS.forEach((definition) => {
+    const categoryProducts = getHeroCategoryProducts(definition);
+    if (categoryProducts.length === 0) return;
+
+    const panel = document.createElement("article");
+    panel.className = `hero-category-panel hero-category-panel--${definition.id}`;
+
+    const kicker = document.createElement("span");
+    kicker.className = "hero-category-kicker";
+    kicker.textContent = definition.kicker;
+    panel.appendChild(kicker);
+
+    const title = document.createElement("h3");
+    title.textContent = definition.title;
+    const icon = document.createElement("i");
+    icon.className = `fas ${definition.icon}`;
+    icon.setAttribute("aria-hidden", "true");
+    title.prepend(icon);
+    panel.appendChild(title);
+
+    const description = document.createElement("p");
+    description.textContent = definition.description;
+    panel.appendChild(description);
+
+    const productList = document.createElement("div");
+    productList.className = "hero-category-products";
+
+    categoryProducts.forEach((product) => {
+      const displayProduct = product.isGrouped
+        ? product.variants[product.currentVariant]
+        : product;
+      const price = Number(displayProduct.precio);
+      if (!Number.isFinite(price)) return;
+
+      const discount = Number(displayProduct.descuento);
+      const isOnSale =
+        displayProduct.oferta && Number.isFinite(discount) && discount > 0;
+      const finalPrice = isOnSale
+        ? (price * (1 - discount / 100)).toFixed(2)
+        : price.toFixed(2);
+      const productButton = document.createElement("button");
+      productButton.type = "button";
+      productButton.className = "hero-product-item";
+      productButton.setAttribute(
+        "aria-label",
+        `Ver ${displayProduct.nombre}, precio ${finalPrice}${
+          isOnSale ? `, descuento ${discount}%` : ""
+        }`
+      );
+      productButton.addEventListener("click", () =>
+        showProductDetail(encodeURIComponent(displayProduct.nombre))
+      );
+
+      const image = document.createElement("img");
+      image.src = `Images/products/${displayProduct.imagenes[0]}`;
+      image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+      productButton.appendChild(image);
+
+      if (isOnSale) {
+        const discountBadge = document.createElement("span");
+        discountBadge.className = "hero-product-discount";
+        discountBadge.textContent = `-${discount}%`;
+        productButton.appendChild(discountBadge);
+      }
+
+      const name = document.createElement("span");
+      name.className = "hero-product-name";
+      name.textContent = displayProduct.nombre;
+      productButton.appendChild(name);
+
+      const prices = document.createElement("span");
+      prices.className = "hero-product-prices";
+      if (isOnSale) {
+        const originalPrice = document.createElement("del");
+        originalPrice.innerHTML =
+          typeof formatPrice === "function"
+            ? formatPrice(price.toFixed(2))
+            : `$${price.toFixed(2)}`;
+        prices.appendChild(originalPrice);
+      }
+
+      const productPrice = document.createElement("strong");
+      productPrice.className = "hero-product-price";
+      productPrice.innerHTML =
+        typeof formatPrice === "function"
+          ? formatPrice(finalPrice)
+          : `$${finalPrice}`;
+      prices.appendChild(productPrice);
+      productButton.appendChild(prices);
+
+      productList.appendChild(productButton);
+    });
+
+    panel.appendChild(productList);
+
+    const categoryLink = document.createElement("button");
+    categoryLink.type = "button";
+    categoryLink.className = "hero-category-link";
+    categoryLink.innerHTML = `Ver ${definition.title} <i class="fas fa-arrow-right" aria-hidden="true"></i>`;
+    categoryLink.addEventListener("click", () =>
+      filterByCategory(definition.filterCategory)
+    );
+    panel.appendChild(categoryLink);
+    track.appendChild(panel);
   });
 
-  // Iniciar autoplay
-  startCarouselAutoplay();
-
-  // Pausar autoplay al pasar el mouse (solo en desktop)
-  const carouselContainer = document.querySelector(".carousel-container");
-  if (carouselContainer) {
-    carouselContainer.addEventListener("mouseenter", pauseCarouselAutoplay);
-    carouselContainer.addEventListener("mouseleave", startCarouselAutoplay);
-  }
+  initializeHeroCategoryControls();
+  requestAnimationFrame(updateHeroCategoryNavigation);
 }
 
-/**
- * Cambia al siguiente o anterior slide
- * @param {number} direction - 1 para siguiente, -1 para anterior
- */
-function changeSlide(direction) {
-  pauseCarouselAutoplay();
-  currentSlide += direction;
+function updateHeroCategoryNavigation() {
+  const track = document.getElementById("hero-category-track");
+  const controls = document.querySelector(".hero-category-controls");
+  const previousButton = document.getElementById("hero-categories-prev");
+  const nextButton = document.getElementById("hero-categories-next");
+  if (!track || !controls || !previousButton || !nextButton) return;
 
-  const slides = document.querySelectorAll(".carousel-slide");
-  if (currentSlide >= slides.length) {
-    currentSlide = 0;
-  } else if (currentSlide < 0) {
-    currentSlide = slides.length - 1;
-  }
-
-  updateCarousel();
-  startCarouselAutoplay();
+  const hasOverflow = track.scrollWidth > track.clientWidth + 2;
+  controls.hidden = !hasOverflow;
+  previousButton.disabled = track.scrollLeft <= 2;
+  nextButton.disabled =
+    track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
 }
 
-/**
- * Va a un slide específico
- * @param {number} index - Índice del slide
- */
-function goToSlide(index) {
-  pauseCarouselAutoplay();
-  currentSlide = index;
-  updateCarousel();
-  startCarouselAutoplay();
-}
+function scrollHeroCategories(direction) {
+  const track = document.getElementById("hero-category-track");
+  const firstPanel = track?.querySelector(".hero-category-panel");
+  if (!track || !firstPanel) return;
 
-/**
- * Actualiza la visualización del carrusel
- */
-function updateCarousel() {
-  const slides =
-    carouselSlidesCache || document.querySelectorAll(".carousel-slide");
-  const indicators =
-    carouselIndicatorsCache || document.querySelectorAll(".carousel-indicator");
-
-  // Remover/añadir clase active de forma eficiente
-  slides.forEach((slide, i) => {
-    slide.classList.toggle("active", i === currentSlide);
-  });
-  indicators.forEach((indicator, i) => {
-    indicator.classList.toggle("active", i === currentSlide);
+  const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 16;
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  track.scrollBy({
+    left: direction * (firstPanel.getBoundingClientRect().width + gap),
+    behavior: reducedMotion ? "auto" : "smooth",
   });
 }
 
-/**
- * Inicia el autoplay del carrusel
- */
-function startCarouselAutoplay() {
-  carouselAutoplayInterval = setInterval(() => {
-    changeSlide(1);
-  }, CAROUSEL_AUTOPLAY_DELAY);
-}
+function initializeHeroCategoryControls() {
+  const track = document.getElementById("hero-category-track");
+  const previousButton = document.getElementById("hero-categories-prev");
+  const nextButton = document.getElementById("hero-categories-next");
+  if (!track || !previousButton || !nextButton) return;
 
-/**
- * Pausa el autoplay del carrusel
- */
-function pauseCarouselAutoplay() {
-  if (carouselAutoplayInterval) {
-    clearInterval(carouselAutoplayInterval);
-    carouselAutoplayInterval = null;
+  if (track.dataset.navigationReady !== "true") {
+    previousButton.addEventListener("click", () => scrollHeroCategories(-1));
+    nextButton.addEventListener("click", () => scrollHeroCategories(1));
+    track.addEventListener("scroll", updateHeroCategoryNavigation, {
+      passive: true,
+    });
+    window.addEventListener("resize", updateHeroCategoryNavigation, {
+      passive: true,
+    });
+    track.dataset.navigationReady = "true";
   }
+
+  updateHeroCategoryNavigation();
 }
 
 
@@ -985,6 +1142,7 @@ function initPriceFilter() {
       return finalPrice >= minPrice && finalPrice <= maxPrice;
     });
 
+    setHolidayPromotionVisible(false);
     renderProducts(filteredProducts);
     renderBestSellers();
     renderCategoriesCircle();
@@ -994,6 +1152,8 @@ function initPriceFilter() {
 
 // Filtrar por categoría
 function filterByCategory(category) {
+  setHolidayPromotionVisible(category === "Todo");
+
   // Ocultar mensaje de no resultados si está visible
   hideNoResultsMessage();
 
@@ -1083,12 +1243,13 @@ function searchProducts(hideSuggestions = false) {
   }
 
   const searchTerm = searchInput.value.toLowerCase().trim();
+  setHolidayPromotionVisible(!searchTerm && isHomeRoute());
 
   // Obtener elementos que necesitamos controlar
   const packsDetailContainer = document.getElementById("packs-detail");
   const categoriesCircleSection = document.querySelector(".categories-circle-section");
   const categoryCardSection = document.getElementById("category-card-section");
-  const bannerContainer = document.querySelector(".carousel-container");
+  const bannerContainer = document.querySelector(".hero-category-section");
   const bestSellersSection = document.querySelector(".best-sellers-section");
 
   if (searchTerm) {
@@ -2034,6 +2195,7 @@ function renderCategoriesCircle() {
 // remoto si el producto no está presente localmente.
 async function showProductDetail(arg) {
   window.scrollTo({ top: 0 });
+  setHolidayPromotionVisible(false);
 
   // determinar `info` de búsqueda o usar el objeto directamente
   let info;
@@ -2893,7 +3055,11 @@ function showCartNotification(productName, quantity, type = "success") {
 // Vaciar completamente el carrito
 function clearCart() {
   cart = [];
-  localStorage.removeItem("cart");
+  try {
+    localStorage.removeItem("cart");
+  } catch (error) {
+    console.error("No se pudo limpiar el carrito guardado:", error);
+  }
   updateCart();
   updateCartCount();
 }
@@ -2988,7 +3154,11 @@ function updateCartCount() {
 }
 
 function saveCart() {
-  localStorage.setItem("cart", JSON.stringify(cart));
+  try {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  } catch (error) {
+    console.error("No se pudo guardar el carrito en este navegador:", error);
+  }
 }
 
 /**
@@ -3237,7 +3407,7 @@ document.addEventListener("click", (e) => {
  * Abre WhatsApp with mensaje predeterminado
  */
 function openWhatsApp() {
-  const phoneNumber = "+5363239413";
+  const phoneNumber = "5363239413";
   const message = encodeURIComponent(
     "Estoy interesado en los productos que vi en su tienda. ¿Podrían ayudarme?"
   );
@@ -3364,6 +3534,7 @@ function renderCategoryCard() {
  */
 function showAllPacks() {
   window.scrollTo({ top: 0 });
+  setHolidayPromotionVisible(false);
   
   // Actualizar historial con hash "packs"
   const currentHashDecoded = decodeURIComponent(window.location.hash.substring(1) || '');
@@ -3374,7 +3545,7 @@ function showAllPacks() {
   // Ocultar elementos principales
   const categoryCardSection = document.getElementById("category-card-section");
   const categoriesCircleSection = document.querySelector(".categories-circle-section");
-  const bannerContainer = document.querySelector(".carousel-container");
+  const bannerContainer = document.querySelector(".hero-category-section");
   const bestSellersSection = document.querySelector(".best-sellers-section");
   const productsContainer = document.getElementById("products-container");
   
@@ -3392,6 +3563,7 @@ function showAllPacks() {
  * Renderizar el panel de detalle de packs (estilo Amazon)
  */
 function renderPacksDetail() {
+  setHolidayPromotionVisible(false);
   const packsDetailContainer = document.getElementById("packs-detail");
   
   if (!packsDetailContainer) return;
@@ -3399,7 +3571,7 @@ function renderPacksDetail() {
   // Ocultar elementos principales para mostrar el panel de packs
   const categoryCardSection = document.getElementById("category-card-section");
   const categoriesCircleSection = document.querySelector(".categories-circle-section");
-  const bannerContainer = document.querySelector(".carousel-container");
+  const bannerContainer = document.querySelector(".hero-category-section");
   const bestSellersSection = document.querySelector(".best-sellers-section");
   const productsContainer = document.getElementById("products-container");
   const detailContainer = document.getElementById("product-detail");
@@ -3500,6 +3672,7 @@ function showPackDetail(packName, event) {
   if (event) event.stopPropagation();
   
   window.scrollTo({ top: 0 });
+  setHolidayPromotionVisible(false);
   const decodedName = decodeURIComponent(packName);
   const pack = packs.find((p) => p.nombre === decodedName);
   
@@ -3517,7 +3690,7 @@ function showPackDetail(packName, event) {
   // Ocultar elementos principales
   const categoryCardSection = document.getElementById("category-card-section");
   const categoriesCircleSection = document.querySelector(".categories-circle-section");
-  const bannerContainer = document.querySelector(".carousel-container");
+  const bannerContainer = document.querySelector(".hero-category-section");
   const bestSellersSection = document.querySelector(".best-sellers-section");
   const productsContainer = document.getElementById("products-container");
   const packsDetailContainer = document.getElementById("packs-detail");
@@ -3653,7 +3826,7 @@ function hidePackDetail() {
   const detailContainer = document.getElementById("product-detail");
   const categoryCardSection = document.getElementById("category-card-section");
   const categoriesCircleSection = document.querySelector(".categories-circle-section");
-  const bannerContainer = document.querySelector(".carousel-container");
+  const bannerContainer = document.querySelector(".hero-category-section");
   const bestSellersSection = document.querySelector(".best-sellers-section");
   const productsContainer = document.getElementById("products-container");
   
@@ -3721,7 +3894,7 @@ function hidePacksDetail() {
   const detailContainer = document.getElementById("product-detail");
   const categoryCardSection = document.getElementById("category-card-section");
   const categoriesCircleSection = document.querySelector(".categories-circle-section");
-  const bannerContainer = document.querySelector(".carousel-container");
+  const bannerContainer = document.querySelector(".hero-category-section");
   const bestSellersSection = document.querySelector(".best-sellers-section");
   const productsContainer = document.getElementById("products-container");
   
@@ -3773,7 +3946,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     syncCartWithCurrentAvailability();
   }
 
-  initCarousel();
   updateCart();
 
   // Al iniciar, revisar si la URL apunta a un producto por pathname (/p/ID o /p/NOMBRE)

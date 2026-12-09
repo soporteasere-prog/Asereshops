@@ -401,7 +401,7 @@ function validateCartBeforeCheckout() {
         syncCartWithCurrentAvailability();
     }
 
-    const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartItems = Array.isArray(cart) ? cart : readStoredCart();
     if (!Array.isArray(cartItems) || cartItems.length === 0) {
         showPaymentNotification('Añade productos al carrito primero', 'error');
         return false;
@@ -420,11 +420,8 @@ function validateCartBeforeCheckout() {
 }
 
 function getValidatedCart() {
-    const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    if (!Array.isArray(cart)) {
-        throw new Error('Formato de carrito inválido');
-    }
-    return cart.filter(item => {
+    const cartItems = Array.isArray(cart) ? cart : readStoredCart();
+    return cartItems.filter(item => {
         if (!item || item.quantity <= 0) return false;
         const itemData = item.pack || item.product;
         if (!itemData) return false;

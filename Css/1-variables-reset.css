@@ -5,6 +5,7 @@
     /* VERDES PRINCIPALES - Paleta característica */
     --verde-principal: #00796B;        /* Verde teal oscuro - Header, botones primarios */
     --verde-claro: #00b39e;            /* Verde teal medio - Hover, acentos */
+    --verde-oscuro: #00695C;
     --verde-suave: #B8E6D5;            /* Verde menta suave - Fondos, badges */
     --verde-muy-suave: #E0F2F1;        /* Verde muy claro - Fondos sutiles */
     

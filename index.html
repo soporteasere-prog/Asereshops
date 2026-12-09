@@ -40,6 +40,7 @@
         <link rel="stylesheet" href="Css/13-notifications.css">
         <link rel="stylesheet" href="Css/14-categories-circle.css">
         <link rel="stylesheet" href="Css/15-dynamic-system.css">
+        <link rel="stylesheet" href="Css/16-professional-refinements.css">
 
         <link rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -106,14 +107,15 @@
                 </button>
 
                 <!-- Logo -->
-                <img src="Images/LOGO.png" alt="Asere Logo"
-                    class="logo logo-img" onclick="goToHome()">
+                <a class="logo" href="#" aria-label="Volver al inicio" onclick="goToHome(); return false;">
+                    <img src="Images/LOGO.png" alt="Asere Shops" class="logo-img">
+                </a>
 
                 <!-- Barra de búsqueda -->
                 <div class="search-container">
-                    <input type="text" id="search-input"
+                    <input type="search" id="search-input" aria-label="Buscar productos"
                         placeholder="Buscar Asere...">
-                    <button class="search-btn" onclick="searchProducts(true)">
+                    <button class="search-btn" type="button" aria-label="Buscar" onclick="searchProducts(true)">
                         <i class="fas fa-search"></i>
                     </button>
                 </div>
@@ -163,60 +165,78 @@
             </nav>
         </header>
 
-        <!-- Carrusel de Banners -->
-        <div class="carousel-container">
-            <div class="carousel-wrapper">
-                <!-- Slide 1 -->
-                <div class="carousel-slide active" data-slide="0">
-                    <img src="Images/Banner_1.jpg" alt="Banner 1"
-                        class="carousel-image" loading="lazy" decoding="async">
-                    <div class="carousel-text-overlay">
-                        <h2 class="carousel-title animate-text">Calidad garantizada</h2>
-                        <p class="carousel-subtitle animate-text-delay">Asere a la orden del día</p>
-                    </div>
-                </div>
-
-                <!-- Slide 2 -->
-                <div class="carousel-slide" data-slide="1">
-                    <img src="Images/Banner_2.jpg" alt="Banner 2"
-                        class="carousel-image" loading="lazy" decoding="async">
-                    <div class="carousel-text-overlay">
-                        <h2 class="carousel-title animate-text">Envíos rápidos, compras seguras</h2>
-                        <p class="carousel-subtitle animate-text-delay">Entrega en 24 horas o menos</p>
-                    </div>
-                </div>
-
-                <!-- Slide 3 -->
-                <div class="carousel-slide" data-slide="2">
-                    <img src="Images/Banner_3.jpg" alt="Banner 3"
-                        class="carousel-image" loading="lazy" decoding="async">
-                    <div class="carousel-text-overlay">
-                        <h2 class="carousel-title animate-text">Compra fácil,</h2>
-                        <p class="carousel-subtitle animate-text-delay">recibe rápido y seguro.</p>
-                    </div>
-                </div>
+        <section class="holiday-promo" aria-labelledby="holiday-promo-title">
+            <div class="holiday-promo-header">
+                <h2 id="holiday-promo-title">Especial de fin de año: Nochebuena y fin de año con sabor a Buquengue</h2>
+                <p class="holiday-promo-deadline">
+                    Para entrega el 24 de diciembre, pide como máximo el 19 de diciembre; para entrega el 31 de diciembre, como máximo el 27 de diciembre.
+                </p>
             </div>
 
-            <!-- Botones de navegación -->
-            <button class="carousel-btn carousel-btn-prev" id="carousel-prev"
-                aria-label="Slide anterior">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-            <button class="carousel-btn carousel-btn-next" id="carousel-next"
-                aria-label="Siguiente slide">
-                <i class="fas fa-chevron-right"></i>
-            </button>
+            <div class="holiday-promo-products">
+                <article class="holiday-promo-product">
+                    <div class="holiday-promo-copy">
+                        <h3>1 Pernil asado de 20 lb</h3>
+                        <p>Listo para la mesa</p>
+                        <strong>$69.99</strong>
+                    </div>
+                    <img src="Images/products/pernil_de_cerdo_asado_15_libras_1779858910638.jpg"
+                        alt="Pernil de cerdo asado" loading="lazy" decoding="async">
+                </article>
 
-            <!-- Indicadores de slides -->
-            <div class="carousel-indicators">
-                <button class="carousel-indicator active" data-slide="0"
-                    aria-label="Ir al slide 1"></button>
-                <button class="carousel-indicator" data-slide="1"
-                    aria-label="Ir al slide 2"></button>
-                <button class="carousel-indicator" data-slide="2"
-                    aria-label="Ir al slide 3"></button>
+                <article class="holiday-promo-product">
+                    <div class="holiday-promo-copy">
+                        <h3>1 Pernil de cerdo crudo de 20 lb</h3>
+                        <p>Para preparar en casa</p>
+                        <strong>$64.99</strong>
+                    </div>
+                    <img src="Images/products/Carne_de_Cerdo.jpg"
+                        alt="Pernil de cerdo crudo" loading="lazy" decoding="async">
+                </article>
+
+                <article class="holiday-promo-product holiday-promo-product-wide">
+                    <div class="holiday-promo-copy">
+                        <h3>1 Cake tres leches de una panetela, en blanco</h3>
+                        <p>Hecho para compartir</p>
+                        <strong>$14.99</strong>
+                    </div>
+                    <span class="holiday-promo-cake-icon" aria-hidden="true">
+                        <i class="fa-solid fa-cake-candles"></i>
+                    </span>
+                </article>
             </div>
-        </div>
+
+            <div class="holiday-promo-footer">
+                <div>
+                    <h3>Aparta el tuyo desde hoy</h3>
+                    <p>Escríbenos y asegura tu pedido. Pago por Zelle; no se paga por adelantado.</p>
+                </div>
+                <a class="holiday-promo-cta"
+                    href="https://wa.me/5363239413?text=Hola%2C%20quiero%20reservar%20la%20promoci%C3%B3n%20de%20fin%20de%20a%C3%B1o."
+                    target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    Reservar ahora
+                </a>
+            </div>
+        </section>
+
+        <section class="hero-category-section" aria-labelledby="hero-category-title">
+            <div class="hero-category-heading">
+                <h2 id="hero-category-title">Descubre nuestras categorías</h2>
+                <div class="hero-category-controls" aria-label="Navegación de categorías">
+                    <button class="hero-category-control" id="hero-categories-prev" type="button"
+                        aria-label="Desplazar categorías a la izquierda" aria-controls="hero-category-track" disabled>
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="hero-category-control" id="hero-categories-next" type="button"
+                        aria-label="Desplazar categorías a la derecha" aria-controls="hero-category-track">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hero-category-track" id="hero-category-track" role="region"
+                aria-label="Categorías destacadas" tabindex="0"></div>
+        </section>
 
         <!-- Sección de Productos Más Vendidos -->
         <section class="best-sellers-section">
@@ -547,11 +567,12 @@
             </div>
         </div>
         <!-- Botón flotante de WhatsApp -->
-        <div class="whatsapp-float" onclick="openWhatsApp()">
-            <img src="Images/whatsapp.svg" alt="Contactar por WhatsApp"
+        <a class="whatsapp-float" href="https://wa.me/5363239413?text=Estoy%20interesado%20en%20los%20productos%20que%20vi%20en%20su%20tienda.%20%C2%BFPodr%C3%ADan%20ayudarme%3F"
+            target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+            <img src="Images/whatsapp.svg" alt=""
                 class="whatsapp-icon">
             <span class="whatsapp-tooltip">¡Contáctanos!</span>
-        </div>
+        </a>
 
         <script src="Js/notifications.js"></script>
         <script src="Js/afiliados.js"></script>
