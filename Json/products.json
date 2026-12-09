@@ -106,18 +106,18 @@
       "id": "mlgzank2-1gog4gl",
       "nombre": "Frijol Negro x Lb",
       "categoria": "pastas-y-granos",
-      "precio": 2.54,
-      "descuento": 45.28,
+      "precio": 2.18,
+      "descuento": 0,
       "mas_vendido": false,
       "nuevo": false,
-      "oferta": true,
+      "oferta": false,
       "imagenes": [
         "Frijol_Negro.jpeg"
       ],
       "descripcion": "",
-      "disponibilidad": false,
+      "disponibilidad": true,
       "created_at": null,
-      "modified_at": "2026-11-28T08:16:10.323Z"
+      "modified_at": "2026-12-09T06:03:16.924Z"
     },
     {
       "id": "mlgzank2-1pwcv2o",
@@ -274,10 +274,10 @@
     },
     {
       "id": "mlgzank3-vqyyagj",
-      "nombre": "Paquete de picadillo de pollo 1kg",
+      "nombre": "Paquete de picadillo de pollo 1Lb",
       "categoria": "cárnicos",
-      "precio": 3.89,
-      "descuento": 8.23,
+      "precio": 1.37,
+      "descuento": 0,
       "mas_vendido": false,
       "nuevo": false,
       "oferta": false,
@@ -285,9 +285,9 @@
         "picadillo_de_pollo_1kg.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": false,
+      "disponibilidad": true,
       "created_at": null,
-      "modified_at": "2026-11-12T18:46:06.421Z"
+      "modified_at": "2026-12-09T06:03:26.473Z"
     },
     {
       "id": "mlgzank3-w0yr57a",
@@ -1098,12 +1098,12 @@
       "nuevo": false,
       "oferta": false,
       "imagenes": [
-        "paca-de-arroz-de-30u-de-1kg66lb_1795536434402.jpg"
+        "paca-de-arroz-de-30u-de-1kg66lb_1796795705731.jpg"
       ],
       "descripcion": "",
       "disponibilidad": true,
       "created_at": null,
-      "modified_at": "2026-11-24T16:17:34.679Z"
+      "modified_at": "2026-12-09T06:03:22.723Z"
     },
     {
       "id": "moe41gnc-77m3901",
@@ -3231,23 +3231,6 @@
       "modified_at": "2026-11-21T14:01:17.407Z"
     },
     {
-      "id": "prod_1790103548613_1lmi4jyfc",
-      "nombre": "Aceite (1Lt)",
-      "categoria": "despensa",
-      "precio": 6.77,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "aceite-1lt_1794919894438.jpg"
-      ],
-      "descripcion": "",
-      "disponibilidad": true,
-      "created_at": "2026-09-22T19:06:40.147Z",
-      "modified_at": "2026-11-17T12:51:52.888Z"
-    },
-    {
       "id": "prod_1790103983773_7vkq8kb0b",
       "nombre": "Rodajas de Piña en Almibar 567g",
       "categoria": "despensa",
@@ -3532,9 +3515,9 @@
         "salsa-barbacoa-americano-370g_1794121232753.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": "2026-11-08T07:01:39.763Z",
-      "modified_at": "2026-11-08T07:01:39.763Z"
+      "modified_at": "2026-12-09T06:03:26.473Z"
     },
     {
       "id": "prod_1794294825849_66be9y9q6",
@@ -3617,9 +3600,9 @@
         "pimentn-rojo-al-natural-390g_1794509080669.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": "2026-11-12T18:46:19.053Z",
-      "modified_at": "2026-11-12T18:46:19.053Z"
+      "modified_at": "2026-12-09T06:03:26.473Z"
     },
     {
       "id": "prod_1794509107649_7wu2zv1sn",
@@ -3770,9 +3753,9 @@
         "paquete-de-pechugas-de-pollo-sin-piel-y-sin-huesos-de-2lb_1795269642724.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": "2026-11-21T14:01:23.162Z",
-      "modified_at": "2026-11-21T14:01:23.162Z"
+      "modified_at": "2026-12-09T06:03:26.473Z"
     },
     {
       "id": "prod_1795536709449_0g5sw4xd6",
@@ -3872,9 +3855,9 @@
         "saco-arroz-guyans-25kg_1796064274054.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": "2026-11-30T18:44:45.111Z",
-      "modified_at": "2026-11-30T18:44:45.111Z"
+      "modified_at": "2026-12-09T06:03:26.473Z"
     },
     {
       "id": "prod_1796365045392_ahwbpciyn",
@@ -3892,6 +3875,40 @@
       "disponibilidad": true,
       "created_at": "2026-12-04T06:17:37.260Z",
       "modified_at": "2026-12-04T06:17:37.260Z"
+    },
+    {
+      "id": "prod_1796795658979_l1mgaq48f",
+      "nombre": "Limón x Libra",
+      "categoria": "agro",
+      "precio": 3.39,
+      "descuento": 0,
+      "mas_vendido": false,
+      "nuevo": false,
+      "oferta": false,
+      "imagenes": [
+        "limn-x-libra_1796795658985.jpg"
+      ],
+      "descripcion": "",
+      "disponibilidad": true,
+      "created_at": "2026-12-09T06:03:20.141Z",
+      "modified_at": "2026-12-09T06:03:20.141Z"
+    },
+    {
+      "id": "prod_1796796193692_u13hhm44f",
+      "nombre": "Paquete de 10u de salchichas condimentadas",
+      "categoria": "cárnicos",
+      "precio": 2.29,
+      "descuento": 0,
+      "mas_vendido": false,
+      "nuevo": false,
+      "oferta": false,
+      "imagenes": [
+        "paquete-de-10u-de-salchichas-condimentadas_1796796193696.jpg"
+      ],
+      "descripcion": "",
+      "disponibilidad": true,
+      "created_at": "2026-12-09T06:03:28.393Z",
+      "modified_at": "2026-12-09T06:03:28.393Z"
     }
   ]
 }
