@@ -361,7 +361,7 @@
       "id": "mlgzank4-1gsjq05",
       "nombre": "Caja de cerveza Bucanero 24u",
       "categoria": "alcohol",
-      "precio": 28.97,
+      "precio": 25.97,
       "descuento": 0,
       "mas_vendido": false,
       "nuevo": false,
@@ -370,9 +370,9 @@
         "caja_de_cerveza_bucanero_24u.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": false,
+      "disponibilidad": true,
       "created_at": null,
-      "modified_at": "2026-12-04T06:17:34.555Z"
+      "modified_at": "2026-12-14T07:34:19.086Z"
     },
     {
       "id": "mlgzank4-492ui61",
@@ -767,9 +767,9 @@
     },
     {
       "id": "mml2uism-1ue4vr5",
-      "nombre": "Lomo de cerdo deshuesado (1Kg)",
+      "nombre": "Lomo de cerdo deshuesado (1lb)",
       "categoria": "cárnicos",
-      "precio": 10.79,
+      "precio": 4.29,
       "descuento": 0,
       "mas_vendido": false,
       "nuevo": false,
@@ -778,9 +778,9 @@
         "lomo_de_cerdo_deshuesado_x_kg.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": false,
+      "disponibilidad": true,
       "created_at": null,
-      "modified_at": "2026-11-17T12:51:49.947Z"
+      "modified_at": "2026-12-14T07:34:19.086Z"
     },
     {
       "id": "mmm59z91-ngv7s6m",
@@ -1526,9 +1526,9 @@
         "10813_1780384073567.webp"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": "2026-06-02T07:45:08.987Z",
-      "modified_at": "2026-10-27T21:22:06.734Z"
+      "modified_at": "2026-12-14T07:34:19.086Z"
     },
     {
       "id": "prod_1780384228413_57eqncwl0",
@@ -1696,9 +1696,9 @@
         "20500_1780385348231.webp"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": "2026-06-02T07:45:31.376Z",
-      "modified_at": "2026-10-04T16:07:44.240Z"
+      "modified_at": "2026-12-14T07:34:19.086Z"
     },
     {
       "id": "prod_1780385463719_k3o5lfkns",
@@ -2979,7 +2979,7 @@
       "id": "prod_1787982247651_88kmpyyo2",
       "nombre": "Caja de Cervezas Cristal",
       "categoria": "alcohol",
-      "precio": 28.97,
+      "precio": 24.97,
       "descuento": 0,
       "mas_vendido": false,
       "nuevo": false,
@@ -2990,7 +2990,7 @@
       "descripcion": "",
       "disponibilidad": true,
       "created_at": "2026-08-29T05:47:10.330Z",
-      "modified_at": "2026-08-29T05:47:10.330Z"
+      "modified_at": "2026-12-14T07:34:19.087Z"
     },
     {
       "id": "prod_1787982299463_g8flxvrqw",
@@ -3277,9 +3277,9 @@
         "aderezo-de-mayonesa-790g_1792166664006.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": "2026-10-16T16:05:21.334Z",
-      "modified_at": "2026-10-16T16:05:21.334Z"
+      "modified_at": "2026-12-14T07:34:19.086Z"
     },
     {
       "id": "prod_1792383952105_d8n2cnr24",
@@ -3362,9 +3362,9 @@
         "pack-x-12-nctar-de-pera-12x330ml_1793500114189.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": false,
+      "disponibilidad": true,
       "created_at": "2026-11-01T02:32:22.659Z",
-      "modified_at": "2026-11-28T08:16:15.619Z"
+      "modified_at": "2026-12-14T07:34:19.086Z"
     },
     {
       "id": "prod_1793500137230_ath5xdr93",
