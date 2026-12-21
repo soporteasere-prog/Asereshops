@@ -132,9 +132,9 @@
         "cartn_de_huevos.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": null,
-      "modified_at": "2026-11-21T14:01:08.697Z"
+      "modified_at": "2026-12-21T22:12:05.097Z"
     },
     {
       "id": "mlgzank2-psrcao1",
@@ -285,9 +285,9 @@
         "picadillo_de_pollo_1kg.jpg"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": null,
-      "modified_at": "2026-12-09T06:03:26.473Z"
+      "modified_at": "2026-12-21T22:12:05.098Z"
     },
     {
       "id": "mlgzank3-w0yr57a",
@@ -885,40 +885,6 @@
       "modified_at": "2026-09-06T14:54:39.933Z"
     },
     {
-      "id": "mmxplkci-cg7fgw9",
-      "nombre": "Filete de Pescado Panga (456g)",
-      "categoria": "cárnicos",
-      "precio": 2.99,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "paquete_de_filetes_de_panga.jpg"
-      ],
-      "descripcion": "",
-      "disponibilidad": false,
-      "created_at": null,
-      "modified_at": "2026-11-28T08:16:10.323Z"
-    },
-    {
-      "id": "mmxpp1m7-mr2qt01",
-      "nombre": "Anillas de Calamar (454g)",
-      "categoria": "cárnicos",
-      "precio": 6.29,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "anillas-de-calamar-454g_1782249523319.jpg"
-      ],
-      "descripcion": "",
-      "disponibilidad": false,
-      "created_at": null,
-      "modified_at": "2026-09-06T14:54:34.403Z"
-    },
-    {
       "id": "mmxptnd5-7a8q8vx",
       "nombre": "Papas Prefritas 1Kg",
       "categoria": "despensa",
@@ -1208,23 +1174,6 @@
       "modified_at": "2026-08-04T15:25:32.122Z"
     },
     {
-      "id": "moi98wtu-122h0ru",
-      "nombre": "Chorizo premium vima 3und",
-      "categoria": "cárnicos",
-      "precio": 6.34,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "chorizo_premium_vima_3und.jpg"
-      ],
-      "descripcion": "",
-      "disponibilidad": false,
-      "created_at": null,
-      "modified_at": "2026-08-04T15:25:32.119Z"
-    },
-    {
       "id": "moi9bj6w-1toot66",
       "nombre": "Papas copos 1kg vima",
       "categoria": "despensa",
@@ -1240,23 +1189,6 @@
       "disponibilidad": false,
       "created_at": null,
       "modified_at": "2026-11-17T12:51:46.300Z"
-    },
-    {
-      "id": "prod_1777963926079_utzbwgzvz",
-      "nombre": "Paquete de Salchicha 10u",
-      "categoria": "cárnicos",
-      "precio": 1.34,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "img_1777963926092.webp"
-      ],
-      "descripcion": "",
-      "disponibilidad": false,
-      "created_at": "2026-05-05T06:54:29.669Z",
-      "modified_at": "2026-06-17T18:46:10.172Z"
     },
     {
       "id": "prod_1778847649268_1j5z7ejzk",
@@ -1359,23 +1291,6 @@
       "disponibilidad": false,
       "created_at": "2026-05-27T05:58:29.469Z",
       "modified_at": "2026-12-19T05:41:33.419Z"
-    },
-    {
-      "id": "prod_1779860298512_ef39veear",
-      "nombre": "Salchichas Coctel 1kg",
-      "categoria": "cárnicos",
-      "precio": 7.99,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "8546-600x713_1779860298532.webp"
-      ],
-      "descripcion": "",
-      "disponibilidad": false,
-      "created_at": "2026-05-27T05:58:39.736Z",
-      "modified_at": "2026-08-04T15:25:38.705Z"
     },
     {
       "id": "prod_1779861015786_uvh6vskdr",
@@ -3418,23 +3333,6 @@
       "modified_at": "2026-12-19T05:41:35.513Z"
     },
     {
-      "id": "prod_1794120982927_36qvs1b4n",
-      "nombre": "Galletas «Dulce» Chocolate (60g)",
-      "categoria": "confituras",
-      "precio": 0.59,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "galletas-dulce-chocolate-60g_1794120982933.jpg"
-      ],
-      "descripcion": "",
-      "disponibilidad": true,
-      "created_at": "2026-11-08T07:01:29.564Z",
-      "modified_at": "2026-11-08T07:01:29.564Z"
-    },
-    {
       "id": "prod_1794121058785_5nserraly",
       "nombre": "Mayonesa Vima 300ml",
       "categoria": "despensa",
@@ -3586,23 +3484,6 @@
       "disponibilidad": false,
       "created_at": "2026-11-12T18:46:19.053Z",
       "modified_at": "2026-12-09T06:03:26.473Z"
-    },
-    {
-      "id": "prod_1794509107649_7wu2zv1sn",
-      "nombre": "Queso Crema Gustatini 300g",
-      "categoria": "despensa",
-      "precio": 3.97,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "queso-crema-gustatini-300g_1794509107654.jpg"
-      ],
-      "descripcion": "",
-      "disponibilidad": true,
-      "created_at": "2026-11-12T18:46:20.954Z",
-      "modified_at": "2026-11-21T14:01:17.407Z"
     },
     {
       "id": "prod_1794509127562_hs0z2oy5p",
