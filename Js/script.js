@@ -501,7 +501,6 @@ async function handleRouteChange() {
     }
 
     // Al volver a la raíz: ocultar detalles y el botón de volver a categorías
-    setHolidayPromotionVisible(true);
     if (backBtnWrapper) backBtnWrapper.style.display = "none";
     hideProductDetail();
     hidePackDetail();
@@ -597,18 +596,6 @@ async function handleRouteChange() {
 
 const bannerContainer = document.querySelector(".hero-category-section");
 const bestSellersSection = document.querySelector(".best-sellers-section"); // <-- Referencia a best-sellers
-
-function setHolidayPromotionVisible(visible) {
-  const promotion = document.querySelector(".holiday-promo");
-  if (promotion) promotion.style.display = visible ? "block" : "none";
-}
-
-function isHomeRoute() {
-  return (
-    (!window.location.hash || window.location.hash === "#") &&
-    !window.location.pathname.startsWith("/p/")
-  );
-}
 
 const HERO_CATEGORY_DEFINITIONS = [
   {
@@ -1142,7 +1129,6 @@ function initPriceFilter() {
       return finalPrice >= minPrice && finalPrice <= maxPrice;
     });
 
-    setHolidayPromotionVisible(false);
     renderProducts(filteredProducts);
     renderBestSellers();
     renderCategoriesCircle();
@@ -1152,8 +1138,6 @@ function initPriceFilter() {
 
 // Filtrar por categoría
 function filterByCategory(category) {
-  setHolidayPromotionVisible(category === "Todo");
-
   // Ocultar mensaje de no resultados si está visible
   hideNoResultsMessage();
 
@@ -1243,8 +1227,6 @@ function searchProducts(hideSuggestions = false) {
   }
 
   const searchTerm = searchInput.value.toLowerCase().trim();
-  setHolidayPromotionVisible(!searchTerm && isHomeRoute());
-
   // Obtener elementos que necesitamos controlar
   const packsDetailContainer = document.getElementById("packs-detail");
   const categoriesCircleSection = document.querySelector(".categories-circle-section");
@@ -2195,7 +2177,6 @@ function renderCategoriesCircle() {
 // remoto si el producto no está presente localmente.
 async function showProductDetail(arg) {
   window.scrollTo({ top: 0 });
-  setHolidayPromotionVisible(false);
 
   // determinar `info` de búsqueda o usar el objeto directamente
   let info;
@@ -3534,7 +3515,6 @@ function renderCategoryCard() {
  */
 function showAllPacks() {
   window.scrollTo({ top: 0 });
-  setHolidayPromotionVisible(false);
   
   // Actualizar historial con hash "packs"
   const currentHashDecoded = decodeURIComponent(window.location.hash.substring(1) || '');
@@ -3563,7 +3543,6 @@ function showAllPacks() {
  * Renderizar el panel de detalle de packs (estilo Amazon)
  */
 function renderPacksDetail() {
-  setHolidayPromotionVisible(false);
   const packsDetailContainer = document.getElementById("packs-detail");
   
   if (!packsDetailContainer) return;
@@ -3672,7 +3651,6 @@ function showPackDetail(packName, event) {
   if (event) event.stopPropagation();
   
   window.scrollTo({ top: 0 });
-  setHolidayPromotionVisible(false);
   const decodedName = decodeURIComponent(packName);
   const pack = packs.find((p) => p.nombre === decodedName);
   
