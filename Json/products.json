@@ -1004,23 +1004,6 @@
       "modified_at": "2026-08-29T05:46:56.829Z"
     },
     {
-      "id": "mn7miy5q-1yskdi7",
-      "nombre": "Mayonesa Light Vima (450ml)",
-      "categoria": "aderezos",
-      "precio": 3.39,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "1000452470_1779862914129.webp"
-      ],
-      "descripcion": "",
-      "disponibilidad": false,
-      "created_at": null,
-      "modified_at": "2026-06-06T20:44:25.432Z"
-    },
-    {
       "id": "mna64u78-aliv17k",
       "nombre": "Paquete de Mollejas de pollo 1kg",
       "categoria": "cárnicos",
@@ -1633,23 +1616,6 @@
       "modified_at": "2026-09-19T05:53:51.640Z"
     },
     {
-      "id": "prod_1780385686701_42swpa61r",
-      "nombre": "Mayonesa Casera Vima 450ml",
-      "categoria": "aderezos",
-      "precio": 5.44,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "20499_1780385686721.webp"
-      ],
-      "descripcion": "",
-      "disponibilidad": false,
-      "created_at": "2026-06-02T07:45:35.418Z",
-      "modified_at": "2026-07-17T18:36:52.680Z"
-    },
-    {
       "id": "prod_1780386014122_aynjr5nms",
       "nombre": "Minimagdalenas Vima 200g",
       "categoria": "confituras",
@@ -1679,9 +1645,9 @@
         "10831_1780386086131.webp"
       ],
       "descripcion": "",
-      "disponibilidad": true,
+      "disponibilidad": false,
       "created_at": "2026-06-02T07:45:42.495Z",
-      "modified_at": "2026-10-27T21:22:06.735Z"
+      "modified_at": "2026-12-23T07:50:06.449Z"
     },
     {
       "id": "prod_1780386152780_y71yckl8l",
@@ -2704,23 +2670,6 @@
       "modified_at": "2026-09-06T14:54:34.403Z"
     },
     {
-      "id": "prod_1786426277935_qnvgfbtty",
-      "nombre": "Mayonesa Findy 920g",
-      "categoria": "aderezos",
-      "precio": 7.87,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "mayonesa-findy-920g_1786426277952.jpg"
-      ],
-      "descripcion": "",
-      "disponibilidad": false,
-      "created_at": "2026-08-11T05:38:53.097Z",
-      "modified_at": "2026-09-03T14:23:33.812Z"
-    },
-    {
       "id": "prod_1786426306594_u9tfkiagu",
       "nombre": "Caja Nectar de Manzana 24u 250ml",
       "categoria": "bebidas",
@@ -3163,23 +3112,6 @@
       "modified_at": "2026-10-09T07:25:37.127Z"
     },
     {
-      "id": "prod_1792166664001_0iscow4fw",
-      "nombre": "Aderezo de Mayonesa 790g",
-      "categoria": "aderezos",
-      "precio": 6.99,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "aderezo-de-mayonesa-790g_1792166664006.jpg"
-      ],
-      "descripcion": "",
-      "disponibilidad": false,
-      "created_at": "2026-10-16T16:05:21.334Z",
-      "modified_at": "2026-12-14T07:34:19.086Z"
-    },
-    {
       "id": "prod_1792383952105_d8n2cnr24",
       "nombre": "Cafe Sublime 250g",
       "categoria": "café",
@@ -3331,23 +3263,6 @@
       "disponibilidad": true,
       "created_at": "2026-11-08T07:01:27.858Z",
       "modified_at": "2026-12-19T05:41:35.513Z"
-    },
-    {
-      "id": "prod_1794121058785_5nserraly",
-      "nombre": "Mayonesa Vima 300ml",
-      "categoria": "despensa",
-      "precio": 2.39,
-      "descuento": 0,
-      "mas_vendido": false,
-      "nuevo": false,
-      "oferta": false,
-      "imagenes": [
-        "mayonesa-vima-300ml_1794121058792.jpg"
-      ],
-      "descripcion": "",
-      "disponibilidad": false,
-      "created_at": "2026-11-08T07:01:30.852Z",
-      "modified_at": "2026-11-10T07:14:52.595Z"
     },
     {
       "id": "prod_1794121106838_3n5ejyew8",
